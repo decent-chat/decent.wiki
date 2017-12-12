@@ -182,23 +182,23 @@ These are the specifications for the "objects" returned by the API. For example,
 
 A message sent by an author, to a particular channel.
 
-* **id:** (string) the ID of the message. This is a unique random string; no two messages in the database will ever share an ID.
-* **authorUsername:** (string) the username of the author.
-* **authorID:** (string) the ID of the message's author.
-* **channelID:** (string) the ID of the channel which the message was sent in.
-* **text:** (string) the text content of the message. This is not processed; it's whatever the author entered, verbatim. This should typically be interpreted as markdown.
-* **date:** (number) the date when the message was sent (actually when it was saved into the database).
-* **editDate:** (number or null) the date when the message was most recently edited, or null, if the message has never been edited.
-* **reactions:** future storage for reactions. The reaction API is not stable yet (see [GitHub issue #21](https://github.com/towerofnix/bantisocial/issues/21)).
+* `id`: (string) the ID of the message. This is a unique random string; no two messages in the database will ever share an ID.
+* `authorUsername`: (string) the username of the author.
+* `authorID`: (string) the ID of the message's author.
+* `channelID`: (string) the ID of the channel which the message was sent in.
+* `text`: (string) the text content of the message. This is not processed; it's whatever the author entered, verbatim. This should typically be interpreted as markdown.
+* `date`: (number) the date when the message was sent (actually when it was saved into the database).
+* `editDate`: (number or null) the date when the message was most recently edited, or null, if the message has never been edited.
+* `reactions`: future storage for reactions. The reaction API is not stable yet (see [GitHub issue #21](https://github.com/towerofnix/bantisocial/issues/21)).
 
 ### User Object
 
 A member of the server. (Every server has its own unique database of members; a member from one server does not exist on another server.)
 
-* **id:** (string) the ID of the user. This is a unique random string, and will never change; while a user's username may (technically) be changed, their ID will always be the same and refer only to them.
-* **username:** (string) the username of the user. This should be used for display, but not as a unique identifier for a user (use `id` for that).
-* **permissionLevel:** (string) the permission level of the user; either `member` or `admin`.
-* **online:** (boolean) whether or not the user is currently online (if there are any live sockets which are logged in to the user).
+* `id`: (string) the ID of the user. This is a unique random string, and will never change; while a user's username may (technically) be changed, their ID will always be the same and refer only to them.
+* `username`: (string) the username of the user. This should be used for display, but not as a unique identifier for a user (use `id` for that).
+* `permissionLevel`: (string) the permission level of the user; either `member` or `admin`.
+* `online`: (boolean) whether or not the user is currently online (if there are any live sockets which are logged in to the user).
 
 ### Channel Object
 
@@ -206,16 +206,16 @@ A channel on the server. Channels are essentially containers of messages; every 
 
 All returned channel objects have these properties:
 
-* **id:** (string) the ID of the channel. This is a unique random string, and, like user IDs, will never change.
-* **name:** (string) the name of the channel. This does not include a hash (`name: "general"`, not `name: "#general"`). This should be displayed to the user, but not used as a unique identifyer for the channel; channels can be renamed (which would be reflected in this property).
+* `id`: (string) the ID of the channel. This is a unique random string, and, like user IDs, will never change.
+* `name`: (string) the name of the channel. This does not include a hash (`name: "general"`, not `name: "#general"`). This should be displayed to the user, but not used as a unique identifyer for the channel; channels can be renamed (which would be reflected in this property).
 
-Some APIs return a more detailed channel object. (Particularly, `/api/channel/:channelID` always returns one, and can be used when you found the ID of a channel via an endpoint which returns "brief" channels and would like more details on that channel.) Detailed channel objects contain all of the properties described above as well as the following:
+Some endpoints return a more detailed channel object. (Particularly, `/api/channel/:channelID` always returns one, and can be used when you found the ID of a channel via an endpoint which returns "brief" channels and would like more details on that channel.) Detailed channel objects contain all of the properties described above as well as the following:
 
-* **pinnedMessages:** (array of [messages](#message-object)) the channel's pinned messages. Pinned messages can be used for various purposes depending on the community, but common uses include highlighting old, particularly funny messages, or pinning "rules" messages in a convenient-to-access place.
+* `pinnedMessages`: (array of [messages](#message-object)) the channel's pinned messages. Pinned messages can be used for various purposes depending on the community, but common uses include highlighting old, particularly funny messages, or pinning "rules" messages in a convenient-to-access place.
 
 Some endpoints return further information when a session ID is given (e.g. `/api/channel-list?sessionID=..`). This information is specific to the particular logged in user, and includes the following:
 
-* **unreadMessageCount:** (number) the number of "unread" messages, capped at 200. Unread messages are simply messages which were sent more recently than the last time the channel was marked as read. (Channels are marked as read whenever the user sends a message, and can also be set manually/by the client using the `/api/mark-channel-as-read` endpoint.)
+* `unreadMessageCount`: (number) the number of "unread" messages, capped at 200. Unread messages are simply messages which were sent more recently than the last time the channel was marked as read. (Channels are marked as read whenever the user sends a message, and can also be set manually/by the client using the `/api/mark-channel-as-read` endpoint.)
 
 
 ## Etc.
