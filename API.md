@@ -31,7 +31,7 @@ Returns a simple object `{useSecure}`, where `useSecure` is a boolean specifying
   * `channelID`: (via data; string) the ID of the channel to which the message will be sent. The channel has to exist.
   * `sessionID`: (via data; string) the user's session ID. This must be a valid session ID.
 
-Sends a message. Returns an object `{success: true, messageID}` if successful, where `messageID` is the unique ID of the new message, and emits a [`received new message`](#from-server-received-chat-message)
+Sends a message. Returns an object `{success: true, messageID}` if successful, where `messageID` is the unique ID of the new message, and emits a [`received new message`](#from-server-received-chat-message) WebSocket event.
 
 ### GET `/api/message/:messageID`
 
