@@ -11,8 +11,8 @@ Returns an object representing server-specific settings.
 ### POST `/api/server-settings`
 
 - Parameters:
-  * `patch:` (via data; object) an object acting as the dictionary to apply.
-  * `sessionID:` (via data; string) the user's session ID. **The user must be an admin.**
+  * `patch`: (via data; object) an object acting as the dictionary to apply.
+  * `sessionID`: (via data; string) the user's session ID. **The user must be an admin.**
 
 Takes the parameter `patch` and overwrites each of the specified properties according to the corresponding values. Only previously existing settings will be overwritten (no new properties will be made). Returns the result status of each item; for example, if two properties are given, and the first has a valid key while the second's key doesn't exist, the change specified by the first will still be applied, even though the second failed.
 
