@@ -31,7 +31,7 @@ Returns a simple object `{useSecure}`, where `useSecure` is a boolean specifying
   * `channelID`: (via data; string) the ID of the channel to which the message will be sent. The channel has to exist.
   * `sessionID`: (via data; string) the user's session ID. This must be a valid session ID.
 
-Sends a message. Returns an object `{success: true, messageID}` if successful, where `messageID` is the unique ID of the new message.
+Sends a message. Returns an object `{success: true, messageID}` if successful, where `messageID` is the unique ID of the new message, and emits a [`received new message`](#from-server-received-chat-message)
 
 ### GET `/api/message/:messageID`
 
@@ -47,7 +47,7 @@ Returns a [message object](#message-object) corresponding to the given message I
   * `messageID`: (via data; string) the message ID. The message has to exist.
   * `sessionID`: (via data; string) the user's session ID. **The user must own the message.**
 
-Overwrites the text content of an existing message and attaches an "edited" date to it. Returns `{success: true}` if successful, and emits an `edited chat message` WebSocket event. <!-- TODO: Link -->
+Overwrites the text content of an existing message and attaches an "edited" date to it. Returns `{success: true}` if successful, and emits an [`edited chat message`](#from-server-edited-chat-message) WebSocket event.
 
 ### POST `/api/pin-message`
 
@@ -67,7 +67,7 @@ This endpoint is unstable. See discussion in [GitHub issue #21](https://github.c
   * `name`: (via data; string) the name of the channel. This must be a [valid name](#valid-names), and there must not already be a channel with the same name.
   * `sessionID`: (via data; string) the user's session ID. **The user must be an admin.**
 
-Creates a channel (which will immediately be able to receive messages). Returns `{success: true, channelID}` if successful, where `channelID` is the unique ID of the channel.
+Creates a channel (which will immediately be able to receive messages). Returns `{success: true, channelID}` if successful, where `channelID` is the unique ID of the channel, and emits a [`created new channel`](#from-server-created-new-channel) WebSocket event.
 
 ### GET `/api/channel/:channelID`
 
