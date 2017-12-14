@@ -84,7 +84,15 @@ Returns `{success: true, channel}` if successful, where `channel` is a [(detaile
   * `channelID`: (via data; string) the unique ID of the channel to be renamed. The channel has to exist.
   * `sessionID`: (via data; string) the session ID of the user. **The user must be an admin.**
 
-Changes the name of a channel. Returns `{success: true}` if successful.
+Changes the name of a channel. Returns `{success: true}` if successful, and emits a `renamed channel` WebSocket event.
+
+### POST `/api/delete-channel`
+
+- Parameters:
+  * `channelID`: (via data; string) the unique ID of the channel to be deleted. The channel has to exist.
+  * `sessionID`: (via data; string) the session ID of the user. **The user must be an admin.**
+
+Deletes a channel and any messages in it. Returns `{success: true}` if successful, and emits a `deleted channel` WebSocket event.
 
 ### GET `/api/channel-list`
 
