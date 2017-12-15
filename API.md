@@ -84,7 +84,7 @@ Returns `{success: true, channel}` if successful, where `channel` is a [(detaile
   * `channelID`: (via data; string) the unique ID of the channel to be renamed. The channel has to exist.
   * `sessionID`: (via data; string) the session ID of the user. **The user must be an admin.**
 
-Changes the name of a channel. Returns `{success: true}` if successful, and emits a `renamed channel` WebSocket event.
+Changes the name of a channel. Returns `{success: true}` if successful, and emits a [`renamed channel`](#from-server-renamed-channel) WebSocket event.
 
 ### POST `/api/delete-channel`
 
@@ -92,7 +92,7 @@ Changes the name of a channel. Returns `{success: true}` if successful, and emit
   * `channelID`: (via data; string) the unique ID of the channel to be deleted. The channel has to exist.
   * `sessionID`: (via data; string) the session ID of the user. **The user must be an admin.**
 
-Deletes a channel and any messages in it. Returns `{success: true}` if successful, and emits a `deleted channel` WebSocket event.
+Deletes a channel and any messages in it. Returns `{success: true}` if successful, and emits a [`deleted channel`](#from-server-deleted-channel) WebSocket event.
 
 ### GET `/api/channel-list`
 
@@ -181,6 +181,15 @@ Sent to all clients when any message is [edited](#post-apiedit-message). Passed 
 ### From server: `created new channel`
 
 Sent to all clients when a channel is [created](#post-apicreate-channel). Passed data is in the format `{channel}`, where `channel` is a [(detailed) channel object](#channel-object) representing the new channel.
+
+### From server: `renamed channel`
+
+Sent to all clients when a channel is [renamed](#post-apirename-channel). Passed data is in the format `{channelID, newName}`.
+
+### From server: `deleted channel`
+
+Sent to all clients when a channel is [deleted](#post-apidelete-channel). Passed data is in the format `{channelID}`.
+
 
 ## Objects
 
