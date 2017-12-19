@@ -110,10 +110,6 @@ Returns `{success: true, channels}`, where channels is an array of [(brief) chan
 
 Returns `{success: true, messages}`, where messages is an array of the 50 most recent messages sent to the given channel. If `before` is specified, it'll only fetch messages that were sent before that one; and it'll only fetch messages sent after `after`.
 
-### GET `/api/channel/:channelID/latest-messages/before/:beforeMessageID`
-
-This endpoint is somewhat unstable; see discussion in [GitHub issue #31](https://github.com/towerofnix/bantisocial/issues/31).
-
 ### POST `/api/register`
 
 - Parameters:
