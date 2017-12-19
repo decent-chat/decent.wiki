@@ -31,7 +31,7 @@ Returns a simple object `{useSecure}`, where `useSecure` is a boolean specifying
   * `channelID`: (via data; string) the ID of the channel to which the message will be sent. The channel has to exist.
   * `sessionID`: (via data; string) the user's session ID. This must be a valid session ID.
 
-Sends a message. Returns an object `{success: true, messageID}` if successful, where `messageID` is the unique ID of the new message, and emits a [`received new message`](#from-server-received-new-message) WebSocket event.
+Sends a message. Returns an object `{success: true, messageID}` if successful, where `messageID` is the unique ID of the new message, and emits a [`received chat message`](#from-server-received-chat-message) WebSocket event.
 
 ### GET `/api/message/:messageID`
 
@@ -168,7 +168,7 @@ Should be sent from clients in response to `ping for data`. Notifies the server 
 
 * `sessionID`, if the client is "logged in" or keeping track of a session ID. This is used for keeping track of which users are online.
 
-### From server: `received new message`
+### From server: `received chat message`
 
 Sent to all clients whenever a message is [sent](#post-apisend-message) to any channel in the server. Passed data is in the format `{message}`, where `message` is a [message object](#message-object) representing the new message.
 
