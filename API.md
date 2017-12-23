@@ -20,6 +20,14 @@ Takes the parameter `patch` and overwrites each of the specified properties acco
 
 * `name`: The name of the server.
 
+### POST `/api/account-settings`
+
+- Parameters:
+  * `sessionID`: (via data; string) the user's session ID. Must be valid.
+  * `email`: (via data; string/null) the new email address of the user.
+
+Returns `{success: true, avatarURL}`, where `avatarURL` is a string URL (usually pointing to Libravatar) to be used as the user's profile picture.
+
 ### GET `/api/should-use-secure`
 
 Returns a simple object `{useSecure}`, where `useSecure` is a boolean specifying whether or not to use WebSocket Secure and HTTPS (instead of normal WebSockets and HTTP). Of course, this assumes that HTTPS is properly set up on the host. Whether this returns true or false can be changed via the server command line (see `help` and view information on "set").
@@ -200,6 +208,7 @@ A message sent by an author, to a particular channel.
 * `id`: (string) the ID of the message. This is a unique random string; no two messages in the database will ever share an ID.
 * `authorUsername`: (string) the username of the author.
 * `authorID`: (string) the ID of the message's author.
+* `authorAvatarURL`: (string) URL pointing to an image that should be used as the author's profile picture.
 * `channelID`: (string) the ID of the channel which the message was sent in.
 * `text`: (string) the text content of the message. This is not processed; it's whatever the author entered, verbatim. This should typically be interpreted as markdown.
 * `date`: (number) the date when the message was sent (actually when it was saved into the database).
@@ -214,6 +223,11 @@ A member of the server. (Every server has its own unique database of members; a 
 * `username`: (string) the username of the user. This should be used for display, but not as a unique identifier for a user (use `id` for that).
 * `permissionLevel`: (string) the permission level of the user; either `member` or `admin`.
 * `online`: (boolean) whether or not the user is currently online (if there are any live sockets which are logged in to the user).
+* `avatarURL`: (string) image URL to be displayed as the user's profile picture.
+
+If the endpoint took a session ID (e.g. /api/session/:sessionID), the user object of **the current user** will also contain:
+
+* `email`: (string/null) the email address of the user.
 
 ### Channel Object
 
